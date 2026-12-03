@@ -30,9 +30,29 @@ output "dx_connection_lookup_partner_name" {
   description = "Map of partner_name values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
   value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.partner_name if v.partner_name != null && length(v.partner_name) > 0 }
 }
+output "dx_connection_lookup_prefix_pool_size_ipv4" {
+  description = "Map of prefix_pool_size_ipv4 values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
+  value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.prefix_pool_size_ipv4 if v.prefix_pool_size_ipv4 != null }
+}
+output "dx_connection_lookup_prefix_pool_size_ipv6" {
+  description = "Map of prefix_pool_size_ipv6 values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
+  value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.prefix_pool_size_ipv6 if v.prefix_pool_size_ipv6 != null }
+}
+output "dx_connection_lookup_prefix_pool_unallocated_count_ipv4" {
+  description = "Map of prefix_pool_unallocated_count_ipv4 values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
+  value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.prefix_pool_unallocated_count_ipv4 if v.prefix_pool_unallocated_count_ipv4 != null }
+}
+output "dx_connection_lookup_prefix_pool_unallocated_count_ipv6" {
+  description = "Map of prefix_pool_unallocated_count_ipv6 values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
+  value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.prefix_pool_unallocated_count_ipv6 if v.prefix_pool_unallocated_count_ipv6 != null }
+}
 output "dx_connection_lookup_provider_name" {
   description = "Map of provider_name values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
   value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.provider_name if v.provider_name != null && length(v.provider_name) > 0 }
+}
+output "dx_connection_lookup_rate_limiter_status" {
+  description = "Map of rate_limiter_status values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
+  value       = { for k, v in data.aws_dx_connection.dx_connection_lookup : k => v.rate_limiter_status if v.rate_limiter_status != null && length(v.rate_limiter_status) > 0 }
 }
 output "dx_connection_lookup_region" {
   description = "Map of region values across all dx_connection_lookup, keyed the same as var.dx_connection_lookup"
